@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Filter Editor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Image Filter Editor</h1>
+        
+        <div class="upload-section">
+            <input type="file" id="fileInput" accept="image/*">
+            <button class="upload-btn" id="uploadBtn">📁 Upload Image</button>
+        </div>
+
+        <div class="editor-container" id="editorContainer">
+            <div class="canvas-container">
+                <canvas id="canvas"></canvas>
+            </div>
+
+            <div class="controls">
+                <h3>Filter Presets</h3>
+                <div class="filter-presets">
+                    <button class="preset-btn active" data-preset="normal">Normal</button>
+                    <button class="preset-btn" data-preset="grayscale">Grayscale</button>
+                    <button class="preset-btn" data-preset="sepia">Sepia</button>
+                    <button class="preset-btn" data-preset="vintage">Vintage</button>
+                    <button class="preset-btn" data-preset="cold">Cold</button>
+                    <button class="preset-btn" data-preset="warm">Warm</button>
+                    <button class="preset-btn" data-preset="dramatic">Dramatic</button>
+                    <button class="preset-btn" data-preset="invert">Invert</button>
+                </div>
+
+                <h3>Custom Filters</h3>
+                <div class="filter-group">
+                    <div class="filter-label">
+                        <span>Brightness</span>
+                        <span id="brightnessValue">100</span>
+                    </div>
+                    <input type="range" class="filter-slider" id="brightness" min="0" max="200" value="100">
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-label">
+                        <span>Contrast</span>
+                        <span id="contrastValue">100</span>
+                    </div>
+                    <input type="range" class="filter-slider" id="contrast" min="0" max="200" value="100">
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-label">
+                        <span>Saturation</span>
+                        <span id="saturationValue">100</span>
+                    </div>
+                    <input type="range" class="filter-slider" id="saturation" min="0" max="200" value="100">
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-label">
+                        <span>Blur</span>
+                        <span id="blurValue">0</span>
+                    </div>
+                    <input type="range" class="filter-slider" id="blur" min="0" max="20" value="0">
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-label">
+                        <span>Hue Rotate</span>
+                        <span id="hueValue">0</span>
+                    </div>
+                    <input type="range" class="filter-slider" id="hue" min="0" max="360" value="0">
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn reset-btn" id="resetBtn">Reset Filters</button>
+                    <button class="action-btn download-btn" id="downloadBtn">Download Image</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
